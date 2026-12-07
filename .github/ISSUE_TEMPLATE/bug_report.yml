@@ -1,0 +1,39 @@
+name: Сообщить об ошибке / Bug Report
+description: Помогите улучшить RMX Distance — опишите проблему с Windows или Android приложением.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Платформа
+      options:
+        - Windows (RMX-Distance.exe)
+        - Android (.apk)
+        - Оба устройства (ПК + телефон)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версия RMX Distance
+      placeholder: например, v1.6.0
+    validations:
+      required: true
+  - type: dropdown
+    id: network
+    attributes:
+      label: Тип подключения
+      options:
+        - Tailscale (P2P / DERP)
+        - Локальная сеть (LAN / Wi-Fi)
+        - Прямой IP / DDNS
+        - Radmin VPN / WireGuard / ZeroTier
+        - USB-флешка (SSH-KIT)
+  - type: textarea
+    id: description
+    attributes:
+      label: Что пошло не так и как воспроизвести?
+      placeholder: Опишите шаги, ожидаемое поведение и текст ошибки из приложения.
+    validations:
+      required: true

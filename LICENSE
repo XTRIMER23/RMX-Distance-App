@@ -1,0 +1,30 @@
+RMX Distance Software License (EULA)
+Copyright (c) 2026 XTRIMER23 / RMX Distance. All rights reserved.
+
+1. GRANT OF LICENSE
+   - Free Tier: You are granted a free, non-exclusive, non-transferable license to
+     download and use the official compiled binaries (Windows .exe and Android .apk)
+     of RMX Distance for personal or evaluation use within the Free plan limits
+     (1 managed device, standard 30 FPS remote desktop, USB SSH-KIT).
+   - Pro / Team Tiers: Paid features (additional devices, DXGI Turbo 60 FPS, audio,
+     privacy screen, terminal, SFTP, monitoring, tunnels, macros, WoL, one-time
+     invites, PC-Android sync, backup, and Broadcast) require a valid license file
+     (.rmxlic) or activation key (RMX1... / RMX-...) legitimately issued by the
+     copyright holder.
+
+2. RESTRICTIONS
+   You may NOT:
+   - Decompile, disassemble, reverse engineer, or attempt to extract source code or
+     signing keys from the distributed binaries;
+   - Bypass, disable, patch, spoof, or tamper with license verification, signature
+     checks (Ed25519), device limits, or subscription tier enforcement;
+   - Redistribute modified binaries, repackaged builds, or cracked/unofficial versions;
+   - Share, resell, or publicly leak commercial license tokens bound to your account
+     or device.
+
+3. DISCLAIMER OF WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+   FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+   COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+   FROM THE USE OF THE SOFTWARE.

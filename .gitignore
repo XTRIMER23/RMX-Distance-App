@@ -1,0 +1,17 @@
+*.exe
+*.apk
+*.zip
+*.msi
+*.rmxlic
+*.rmxbackup
+*.rmxvault
+*.sealed
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+data/
+admin/
+src/
+android/
+vault/
