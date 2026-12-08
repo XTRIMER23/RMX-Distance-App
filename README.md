@@ -1,21 +1,22 @@
 # RMX Distance
 
-Портативный центр удалённого управления компьютерами (**Windows** и **Linux**) для **Windows (`RMX-Distance.exe`)** и **Android (`RMX-Distance-v1.6.2.apk`)** с конструктором загрузочных флешек (`SSH-KIT`).
+Портативный центр удалённого управления компьютерами (**Windows** и **Linux**) для **Windows (`RMX-Distance.exe` + `RMX-Distance-Client.exe`)** и **Android (`RMX-Distance-v1.7.0.apk`)** с конструктором загрузочных флешек (`SSH-KIT`).
 
-Создан для работы **без установки** — подключение идёт напрямую по SSH (`LAN` / `Direct IP` / `Radmin VPN` / `WireGuard` / `Tailscale`) по вашему персональному ключу **Ed25519**.
+Создан для работы **без установки** — работает напрямую по **Wi-Fi / Direct IP / Radmin VPN / WireGuard / Tailscale**: либо по персональному ключу **Ed25519**, либо через безопасный одноразовый код с явным согласием владельца ПК (**`RMX-Distance-Client.exe`**).
 
-> 📥 **Скачать актуальную версию v1.6.2:** перейдите в раздел [**Releases**](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest)
+> 📥 **Скачать актуальную версию v1.7.0:** перейдите в раздел [**Releases**](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest)
 
 ---
 
 ## Скачивание и установка
 
 ### Windows (10 / 11 x64)
-- **[`RMX-Distance.exe`](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance.exe)** — полностью портативный единый `.exe` (запуск без установки).
-- При необходимости оффлайн-установщиков `OpenSSH` + `Tailscale` для флешки без интернета — скачайте портативный архив **`RMX-Distance-Portable-v1.6.2-win64.zip`** из релиза (при наличии интернета `RMX-Distance.exe` скачивает установщики сам).
+- **[`RMX-Distance.exe`](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance.exe)** — портативный центр управления (для администратора).
+- **[`RMX-Distance-Client.exe`](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance-Client.exe)** — лёгкий портативный клиент для приёма удалённой помощи по одноразовому коду (без установки: разовый доступ до закрытия окна или постоянный доступ по согласию владельца).
+- При необходимости оффлайн-установщиков `OpenSSH` + `Tailscale` для флешки — архив **`RMX-Distance-Portable-v1.7.0-win64.zip`**.
 
 ### Android (8.0+ / arm64-v8a & armeabi-v7a)
-- **`RMX-Distance-v1.6.2.apk`** — единое мобильное приложение с тем же ядром (скачать в [Releases](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest)).
+- **`RMX-Distance-v1.7.0.apk`** — единое мобильное приложение с тем же ядром (скачать в [Releases](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest)).
 
 ---
 
