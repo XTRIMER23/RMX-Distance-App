@@ -1,0 +1,22 @@
+name: Предложение / Лицензия / Вопрос
+description: Предложите новую функцию или задайте вопрос по RMX Distance (Free / Pro / Team).
+title: "[Question / Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Тема обращения
+      options:
+        - Новая функция / улучшение
+        - Вопрос по настройке (Tailscale / Wi-Fi / SSH)
+        - Приобретение и активация Pro / Team лицензии
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Подробности
+      placeholder: Опишите вашу задачу, идею или вопрос. (Никогда не прикладывайте приватные ключи SSH, токены или пароли!)
+    validations:
+      required: true
