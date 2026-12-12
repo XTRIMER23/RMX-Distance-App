@@ -4,12 +4,12 @@
 
 **Автономный центр удалённого управления ПК (Windows / Linux) и быстрого приёма помощи по одноразовому коду**
 
-![Release](https://img.shields.io/badge/release-v1.7.3-00e5ff?style=for-the-badge)
+![Release](https://img.shields.io/badge/release-v1.8.0-38bdf8?style=for-the-badge)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078d4?style=for-the-badge)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-00f5a0?style=for-the-badge)
 ![License](https://img.shields.io/badge/Edition-Free%20%7C%20Pro%20%7C%20Team-8b5cf6?style=for-the-badge)
 
-[⬇ Скачать v1.7.3 (Releases)](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest) · [🔑 Как работает доступ по коду](#-режим-1-подключение-по-коду-как-anydesk--rmx-distance-clientexe) · [💎 Тарифы Free / Pro / Team](#-тарифы-free--pro--team) · [🐛 Сообщить об ошибке](https://github.com/XTRIMER23/RMX-Distance-App/issues/new/choose)
+[⬇ Скачать v1.8.0 (Releases)](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest) · [🔑 Как работает доступ по коду](#-режим-1-подключение-по-коду-как-anydesk--rmx-distance-clientexe) · [💎 Тарифы Free / Pro / Team](#-тарифы-free--pro--team) · [🐛 Сообщить об ошибке](https://github.com/XTRIMER23/RMX-Distance-App/issues/new/choose)
 
 </div>
 
@@ -18,18 +18,18 @@
 **RMX Distance** работает **без установки и без центральных серверов разработчика** — напрямую по **Wi-Fi / LAN / Direct IP / VPN / Tailscale**.  
 Все соединения защищены шифрованием (**Ed25519 / X25519 + AES-256-GCM**), а каждый компонент при первом запуске требует явного принятия **Пользовательского соглашения (EULA)** и информированного согласия владельца ПК.
 
-> 📥 **Актуальная версия:** [**`v1.7.3`**](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest) *(все устаревшие сборки удалены; поддерживается только `v1.7.2+`).*
+> 📥 **Актуальная версия:** [**`v1.8.0`**](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest) *(новый строгий дизайн Arctic Ice + Obsidian, обновлённые иконки и адаптация Android).*
 
 ---
 
-## ⬇ Скачать RMX Distance v1.7.3
+## ⬇ Скачать RMX Distance v1.8.0
 
 | Файл | Назначение | Платформа |
 |---|---|---|
 | **[`RMX-Distance.exe`](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance.exe)** | **Центр управления (Администратор)** — управление своими ПК, телефоном, вход по коду, флешка `SSH-KIT`, обновления | Windows 10 / 11 (x64) |
 | **[`RMX-Distance-Client.exe`](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance-Client.exe)** | **Клиент приёма помощи** — кидаете на нужный ПК: сам ставит всё нужное с прогрессом и даёт 6-значный код | Windows 10 / 11 (x64) |
-| **[`RMX-Distance-v1.7.3.apk`](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance-v1.7.3.apk)** | **Мобильный центр управления** — управление домашним ПК и клиентами прямо со смартфона | Android 8.0+ (`arm64` / `arm32`) |
-| **[`RMX-Distance-Portable-v1.7.3-win64.zip`](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance-Portable-v1.7.3-win64.zip)** | **Офлайн-комплект для флешки** — оба `.exe` + локальные установщики `OpenSSH` и `Tailscale` внутри `assets/` | Windows 10 / 11 (x64) |
+| **[`RMX-Distance-v1.8.0.apk`](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance-v1.8.0.apk)** | **Мобильный центр управления** — управление домашним ПК и клиентами прямо со смартфона | Android 8.0+ (`arm64` / `arm32`) |
+| **[`RMX-Distance-Portable-v1.8.0-win64.zip`](https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance-Portable-v1.8.0-win64.zip)** | **Офлайн-комплект для флешки** — оба `.exe` + локальные установщики `OpenSSH` и `Tailscale` внутри `assets/` | Windows 10 / 11 (x64) |
 
 ---
 
