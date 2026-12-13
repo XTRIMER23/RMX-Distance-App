@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RMX Distance — Автономный аналог AnyDesk и SSH-центр (Windows + Android)</title>
+  <meta name="description" content="Портативный центр удалённого управления ПК (Windows / Linux) и клиент приёма помощи по одноразовому коду без облачных серверов и блокировок. Windows + Android." />
+  <style>
+    :root {
+      --bg: #090d14;
+      --panel: #101622;
+      --card: #161e2e;
+      --sub: #0d131f;
+      --border: #232f45;
+      --hi: rgba(226, 232, 240, 0.15);
+      --text: #e2e8f0;
+      --muted: #8494ad;
+      --ice: #38bdf8;
+      --ice-dim: rgba(56, 189, 248, 0.13);
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    a { color: var(--ice); text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border); background: rgba(16, 22, 34, 0.85);
+      backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: #f8fafc; }
+    .logo {
+      width: 32px; height: 32px; border-radius: 8px; background: var(--card);
+      border: 1px solid rgba(56,189,248,0.45); display: flex; align-items: center; justify-content: center;
+      color: var(--ice); font-size: 12px; font-weight: 800;
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 13.5px; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: #f8fafc; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      transition: all 0.14s;
+    }
+    .btn:hover { background: #1b2538; border-color: #334563; }
+    .btn-primary { background: var(--ice); border-color: var(--ice); color: #07101c; }
+    .btn-primary:hover { background: #7dd3fc; border-color: #7dd3fc; }
+
+    .hero { padding: 64px 0 40px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+      color: var(--ice); background: var(--ice-dim); border: 1px solid rgba(56,189,248,0.3);
+      padding: 5px 12px; border-radius: 99px; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(28px, 4.6vw, 46px); font-weight: 800; color: #f8fafc; line-height: 1.15; letter-spacing: -0.5px; }
+    .hero p { max-width: 700px; margin: 16px auto 26px; color: var(--muted); font-size: 16px; }
+    .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .preview-wrap {
+      margin-top: 36px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      border-top-color: var(--hi); box-shadow: 0 28px 80px rgba(0,0,0,0.6); background: var(--panel);
+    }
+    .preview-wrap img { display: block; width: 100%; height: auto; }
+
+    section { padding: 48px 0; }
+    h2 { font-size: 26px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-top-color: var(--hi);
+      border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .card h3 { font-size: 15.5px; color: #f8fafc; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .dl-card {
+      background: var(--panel); border: 1px solid var(--border); border-top-color: var(--hi);
+      border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .dl-card .meta { font-size: 12px; color: var(--muted); }
+
+    table {
+      width: 100%; border-collapse: collapse; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 13.5px;
+    }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--card); color: #f8fafc; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .ok { color: var(--ok); font-weight: 700; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 13px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo">RMX</div> RMX Distance</div>
+      <div class="nav-links">
+        <a href="#features">Возможности</a>
+        <a href="#download">Скачать</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="https://github.com/XTRIMER23/RMX-Distance-App" target="_blank">GitHub</a>
+      </div>
+      <a class="btn btn-primary" href="#download" style="padding:7px 13px; font-size:12.5px">Скачать v1.8.0</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">v1.8.0 · Windows 10/11 &amp; Android 8+ · Без облачных серверов</div>
+      <h1>Портативный аналог AnyDesk и SSH-центр без блокировок</h1>
+      <p>Управляй своими ПК (Windows / Linux) с компьютера или Android-телефона и помогай знакомым по 6-значному коду — напрямую по Wi-Fi, LAN, Direct IP или Tailscale. Ноль серверов разработчика посередине.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance.exe">Скачать для Windows (.exe)</a>
+        <a class="btn" href="https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance-Client.exe">Клиент по коду (Client.exe)</a>
+        <a class="btn" href="https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance-v1.8.0.apk">Скачать Android (.apk)</a>
+      </div>
+      <div class="preview-wrap">
+        <img src="preview.jpg" alt="RMX Distance Arctic Ice интерфейс" />
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Почему RMX Distance</h2>
+      <p class="sec-sub">Собрано на едином ядре Go — работает без установки и без таймеров «коммерческого использования».</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Разовый клиент по коду (как AnyDesk)</h3>
+          <p>Кидаете человеку один файл RMX-Distance-Client.exe. Он принимает EULA, клиент сам с прогресс-баром открывает порт и при необходимости ставит Tailscale, и выдаёт 6 цифр. После закрытия окна доступ исчезает без следа.</p>
+        </div>
+        <div class="card">
+          <h3>60 FPS Turbo + звук WASAPI</h3>
+          <p>Захват экрана через DXGI Desktop Duplication, адаптивный контроль очереди кадров, локальный курсор с нулевой задержкой, передача системного звука и выбор монитора.</p>
+        </div>
+        <div class="card">
+          <h3>Связка ПК ↔ Android за 15 секунд</h3>
+          <p>Привяжи домашний ПК к смартфону по 6-значному коду без ручного копирования SSH-ключей. Работает в том числе на бесплатном тарифе Free.</p>
+        </div>
+        <div class="card">
+          <h3>Полная автономность и шифрование</h3>
+          <p>Прямые соединения без центральных серверов автора. Шифрование X25519 + AES-256-GCM и ключи Ed25519 хранятся только на ваших устройствах.</p>
+        </div>
+        <div class="card">
+          <h3>Всё для администрирования</h3>
+          <p>Встроенный мульти-терминал (xterm.js + PTY), файловый менеджер SFTP, монитор CPU/RAM/GPU, SSH-туннели, Wake-on-LAN и флешка SSH-KIT.</p>
+        </div>
+        <div class="card">
+          <h3>Автообновления из коробки</h3>
+          <p>Windows и Android версии сами проверяют новые релизы на GitHub и обновляются в 1 клик с сохранением ваших настроек и лицензии.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2>Скачать актуальную версию v1.8.0</h2>
+      <p class="sec-sub">Все файлы собираются чисто, без установщиков и лишнего мусора.</p>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <strong>RMX-Distance.exe</strong>
+          <div class="meta">Windows 10/11 x64 · Центр управления (Администратор)</div>
+          <a class="btn btn-primary" href="https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance.exe">Скачать .exe</a>
+        </div>
+        <div class="dl-card">
+          <strong>RMX-Distance-Client.exe</strong>
+          <div class="meta">Windows 10/11 x64 · Портативный клиент приёма помощи по коду</div>
+          <a class="btn" href="https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance-Client.exe">Скачать Client.exe</a>
+        </div>
+        <div class="dl-card">
+          <strong>RMX-Distance-v1.8.0.apk</strong>
+          <div class="meta">Android 8.0+ (arm64 / arm32) · Мобильное приложение</div>
+          <a class="btn" href="https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance-v1.8.0.apk">Скачать .apk</a>
+        </div>
+        <div class="dl-card">
+          <strong>Portable-v1.8.0-win64.zip</strong>
+          <div class="meta">Офлайн-комплект + MSI OpenSSH и Tailscale для флешки</div>
+          <a class="btn" href="https://github.com/XTRIMER23/RMX-Distance-App/releases/latest/download/RMX-Distance-Portable-v1.8.0-win64.zip">Скачать .zip</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Тарифы: Free / Pro / Team</h2>
+      <p class="sec-sub">Бесплатный Free — навсегда для личного использования. Коммерческие лицензии проверяются локально подписью Ed25519.</p>
+      <table>
+        <thead>
+          <tr><th>Функция</th><th>Free (Бесплатно)</th><th>Pro</th><th>Team</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Постоянные ПК</td><td>1 ПК (включая свой ПК с телефона)</td><td>5 ПК</td><td>Без ограничений</td></tr>
+          <tr><td>Клиент по коду (RMX-Distance-Client.exe)</td><td class="ok">✓ (до 30 FPS)</td><td class="ok">✓ (Turbo 60 FPS)</td><td class="ok">✓ (Turbo 60 FPS)</td></tr>
+          <tr><td>Удалённый рабочий стол</td><td>30 FPS</td><td>60 FPS + звук WASAPI + приватность</td><td>60 FPS + звук WASAPI + приватность</td></tr>
+          <tr><td>Терминал, SFTP, Монитор, Туннели, WoL, Инвайты</td><td>—</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+          <tr><td>Массовые команды и рассылка файлов (Broadcast)</td><td>—</td><td>—</td><td class="ok">✓</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:16px">
+        <a class="btn" href="https://github.com/XTRIMER23/RMX-Distance-App/issues/new/choose" target="_blank">Запросить Pro / Team лицензию или задать вопрос</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026 RMX Distance (XTRIMER23) · Автономное ПО для законного администрирования</div>
+    <div><a href="https://github.com/XTRIMER23/RMX-Distance-App">GitHub</a> · <a href="https://github.com/XTRIMER23/RMX-Distance-App/blob/main/LICENSE">Лицензия (EULA)</a></div>
+  </footer>
+</body>
+</html>
